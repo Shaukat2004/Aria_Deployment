@@ -31,7 +31,7 @@ def _hybrid_row(cursor):
 
 def _translate_sql(sql: str) -> str:
     # Existing stores use SQLite qmark and named (:field) parameters.
-    sql = re.sub(r":([A-Za-z_][A-Za-z0-9_]*)", r"%()s", sql)
+    sql = re.sub(r":([A-Za-z_][A-Za-z0-9_]*)", r"%(\1)s", sql)
     return sql.replace("?", "%s")
 
 class PostgresConnection:
