@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f0">
+    <title>Aria | Aura Skincare</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="public-view">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#manager" aria-label="Aura Skincare support home">
+          <span class="brand-mark">a</span>
+          <span><strong>aura</strong><small>SKINCARE SUPPORT</small></span>
+        </a>
+        <div class="nav-label">WORKSPACE</div>
+        <nav aria-label="Main navigation">
+          <a class="nav-link active" href="#manager"><span class="nav-icon">◫</span> Overview</a>
+          <a class="nav-link" href="#call-history"><span class="nav-icon">◷</span> Call history</a>
+          <a class="nav-link" href="#dataset"><span class="nav-icon">▤</span> Order dataset</a>
+          <a class="nav-link" href="#settings"><span class="nav-icon">◉</span> Aria settings</a>
+          <a class="nav-link" href="#support"><span class="nav-icon">♧</span> Human support queue</a>
+          <a class="nav-link" href="#managers"><span class="nav-icon">♙</span> Manager accounts</a>
+          <a class="nav-link" href="#customer"><span class="nav-icon">◌</span> Customer experience</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><span class="help-icon">?</span><strong>Need a hand?</strong><p>Your support workspace, at a glance.</p></div>
+          <div class="profile"><span class="profile-avatar" id="managerInitials">AM</span><span><strong id="managerDisplayName">Support manager</strong><small>Aura Skincare</small></span></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs">Workspace <span>/</span> <strong id="crumb">Overview</strong></div>
+          <div class="topbar-right"><span class="status-dot"></span><span>Manager workspace</span><span class="topbar-divider"></span><span class="today" id="managerSessionName"></span><button class="button button-light" id="managerLogout" type="button">Sign out</button></div>
+        </header>
+
+        <section id="manager" class="view">
+          <div class="welcome-row">
+            <div><p class="eyebrow">YOUR VOICE SUPPORT ASSISTANT</p><h1>Good day, team <span class="wave">✳</span></h1><p class="subheading">A calm, thoughtful first hello for every Aura customer.</p></div>
+            <a class="button button-dark" href="#settings"><span>✳</span> Configure Aria</a>
+          </div>
+          <div class="hero-card">
+            <div class="hero-copy"><div class="live-label"><span class="pulse"></span> YOUR AI VOICE AGENT</div><h2>Meet Aria.</h2><p>Warm, clear, and here to help your customers feel cared for — from the first hello to the last detail.</p><a class="text-link" href="#settings">Personalize Aria <span>↗</span></a></div>
+            <div class="hero-art" aria-hidden="true"><div class="halo"></div><div class="face"><span class="hair"></span><span class="face-shape"></span><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="smile"></span><span class="neck"></span></div><div class="flower flower-one">✳</div><div class="flower flower-two">✽</div><div class="art-caption">a little more<br>human, by design</div></div>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Your support, thoughtfully set up</h2></div><span class="soft-tag">LEVEL 1 · INTERFACE PROTOTYPE</span></div>
+          <div class="overview-grid">
+            <article class="overview-card"><div class="card-icon green">◉</div><p class="card-kicker">VOICE & LANGUAGE</p><h3 id="overviewLanguage">Auto-detect</h3><p>English, Hindi, or Hinglish</p><a href="#settings">Edit preferences <span>→</span></a></article>
+            <article class="overview-card"><div class="card-icon peach">♫</div><p class="card-kicker">ARIA'S DELIVERY</p><h3><span id="overviewSpeed">1.0</span><small>× speed</small></h3><p id="overviewLength">Short and reassuring</p><a href="#settings">Tune her voice <span>→</span></a></article>
+            <article class="overview-card"><div class="card-icon lavender">↗</div><p class="card-kicker">CALL BEHAVIOR</p><h3>Safety first</h3><p>Verify before discussing orders</p><a href="#settings">Review instructions <span>→</span></a></article>
+          </div>
+          <section class="dashboard-analytics" aria-labelledby="dashboardAnalyticsTitle">
+            <div class="dashboard-summary-heading">
+              <div><p class="eyebrow">SERVICE OVERVIEW</p><h2 id="dashboardAnalyticsTitle">Call performance</h2></div>
+              <button class="button button-light" id="refreshDashboard" type="button">Refresh</button>
+            </div>
+            <p id="dashboardStatus" class="queue-status" role="status">Loading call performance…</p>
+            <div class="dashboard-metric-grid">
+              <article class="dashboard-metric-card">
+                <p class="eyebrow">CALLS HANDLED</p>
+                <strong class="dashboard-metric-value" id="dashboardCallsHandled">—</strong>
+                <small>Completed conversations</small>
+              </article>
+              <article class="dashboard-metric-card">
+                <p class="eyebrow">RESOLVED SHARE</p>
+                <strong class="dashboard-metric-value" id="dashboardResolvedShare">—</strong>
+                <small id="dashboardResolvedDetails">Resolved calls</small>
+              </article>
+              <article class="dashboard-metric-card">
+                <p class="eyebrow">TOP REASONS</p>
+                <ol id="dashboardTopReasons" class="dashboard-reason-list"></ol>
+              </article>
+              <article class="dashboard-metric-card dashboard-followup-card">
+                <div class="dashboard-followup-heading">
+                  <p class="eyebrow">CALLS NEEDING FOLLOW-UP</p>
+                  <strong class="dashboard-followup-count" id="dashboardFollowUpCount">—</strong>
+                </div>
+                <div id="dashboardFollowUps" class="dashboard-followup-list"></div>
+              </article>
+            </div>
+          </section>
+          <div class="bottom-grid">
+            <article class="panel-card next-card"><div class="panel-heading"><div><p class="eyebrow">WHAT'S NEXT</p><h3>One thoughtful step at a time</h3></div><span class="mini-spark">✳</span></div><div class="next-step"><span class="step-number">01</span><span><strong>Make Aria yours</strong><small>Set her language, voice, and response style.</small></span><a href="#settings" aria-label="Open Aria settings">→</a></div><div class="next-step muted-step"><span class="step-number">02</span><span><strong>Connect her voice</strong><small>LiveKit + your chosen real-time voice stack.</small></span><span class="lock">○</span></div><div class="next-step muted-step"><span class="step-number">03</span><span><strong>Try a customer call</strong><small>Test order verification and handoffs.</small></span><span class="lock">○</span></div></article>
+            <article class="panel-card preview-card"><div class="panel-heading"><div><p class="eyebrow">CUSTOMER VIEW</p><h3>A gentle welcome</h3></div><a class="subtle-link" href="#customer">Open preview ↗</a></div><div class="mini-preview"><div class="preview-top"><span class="tiny-brand">a</span><span>AURA SKINCARE</span></div><div class="preview-center"><div class="aria-orb"><span>✳</span></div><p>Here when you need us.</p><small>Talk to Aria, our voice assistant.</small><a class="button button-dark preview-button" href="#customer">Start a call <span>↗</span></a></div></div></article>
+          </div>
+          <footer class="footer-note">Made with care for Aura Skincare <span>·</span> Aria prototype</footer>
+        </section>
+        <section id="call-history" class="view">
+          <div class="page-title"><p class="eyebrow">CUSTOMER CONVERSATIONS</p><h1>Call history</h1><p class="subheading">Review transcripts, tools, and resolution details from completed calls.</p></div>
+          <div class="call-history-layout">
+            <article class="panel-card call-history-list-card">
+              <div class="panel-heading"><div><p class="eyebrow">PAST CALLS</p><h3>Recent conversations</h3></div><button class="button button-light" id="refreshCallHistory" type="button">Refresh</button></div>
+              <p id="callHistoryStatus" class="queue-status" role="status">Loading call history…</p>
+              <div id="callHistoryList" class="call-history-list"></div>
+            </article>
+            <article class="panel-card call-history-detail-card" id="callHistoryDetail" hidden>
+              <div class="panel-heading"><div><p class="eyebrow">CALL RECORD</p><h3 id="callHistoryTitle">Select a call</h3></div></div>
+              <p id="callHistorySummary" class="call-history-summary"></p>
+              <h4>Structured record</h4>
+              <pre id="callStructuredRecord" class="call-structured-record"></pre>
+              <h4>Tools used</h4>
+              <div id="callToolEvents" class="call-tool-events"></div>
+              <h4>Full transcript</h4>
+              <div id="callTranscript" class="call-transcript"></div>
+            </article>
+          </div>
+        </section>
+        <section id="dataset" class="view">
+          <div class="page-title dataset-page-title">
+            <div>
+              <p class="eyebrow">MANAGER DATA</p>
+              <h1>Order dataset</h1>
+              <p class="subheading">Manage the sample orders Aria uses for customer support testing.</p>
+            </div>
+            <button class="button button-danger" id="resetDataset" type="button">Reset to default dataset</button>
+          </div>
+          <p id="datasetStatus" class="queue-status" role="status">Loading order dataset…</p>
+          <div class="dataset-layout">
+            <article class="panel-card dataset-list-card">
+              <div class="panel-heading">
+                <div><p class="eyebrow">SAMPLE ORDERS</p><h3>Dataset records</h3></div>
+                <div class="dataset-list-actions">
+                  <button class="button button-light" id="refreshDataset" type="button">Refresh</button>
+                  <button class="button button-dark" id="newDatasetOrder" type="button">Add order</button>
+                </div>
+              </div>
+              <div class="dataset-table-wrap">
+                <table class="dataset-table">
+                  <thead>
+                    <tr><th>Order</th><th>Customer / last 4</th><th>Item</th><th>Value</th><th>Payment</th><th>Status</th><th>Actions</th></tr>
+                  </thead>
+                  <tbody id="datasetOrderRows"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="panel-card dataset-editor-card">
+              <div class="panel-heading"><div><p class="eyebrow">ORDER DETAILS</p><h3 id="datasetFormTitle">Add an order</h3></div></div>
+              <form id="datasetOrderForm" class="dataset-order-form">
+                <label class="field-label" for="datasetOrderId">Order ID</label>
+                <input id="datasetOrderId" name="order_id" inputmode="numeric" pattern="[0-9]{1,32}" maxlength="32" required>
+                <label class="field-label" for="datasetCustomerName">Customer name</label>
+                <input id="datasetCustomerName" name="customer_name" maxlength="120" required>
+                <label class="field-label" for="datasetPhoneLast4">Phone last 4 digits</label>
+                <input id="datasetPhoneLast4" name="phone_last4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required>
+                <label class="field-label" for="datasetItem">Item</label>
+                <input id="datasetItem" name="item" maxlength="200" required>
+                <label class="field-label" for="datasetValue">Value (₹)</label>
+                <input id="datasetValue" name="value_rupees" type="number" min="0" max="1000000" step="1" required>
+                <label class="field-label" for="datasetPayment">Payment method</label>
+                <select id="datasetPayment" name="payment_method">
+                  <option value="Prepaid">Prepaid</option>
+                  <option value="Cash on Delivery">Cash on Delivery</option>
+                </select>
+                <label class="field-label" for="datasetOrderStatus">Order status</label>
+                <select id="datasetOrderStatus" name="status">
+                  <option value="Processing">Processing</option>
+                  <option value="Shipped">Shipped</option>
+                  <option value="Out for Delivery">Out for Delivery</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+                <label class="field-label" for="datasetNotes">Notes</label>
+                <textarea id="datasetNotes" name="notes" rows="3" maxlength="500"></textarea>
+                <label class="field-label" for="datasetDeliveredDays">Days since delivery (optional)</label>
+                <input id="datasetDeliveredDays" name="delivered_days_ago" type="number" min="0" max="36500" step="1">
+                <div class="dataset-form-actions">
+                  <button class="button button-dark" type="submit" id="saveDatasetOrder">Add order</button>
+                  <button class="button button-light" type="button" id="cancelDatasetEdit" hidden>Cancel edit</button>
+                </div>
+              </form>
+            </article>
+          </div>
+        </section>
+        <section id="manager-login" class="view">
+          <div class="login-panel">
+            <a class="brand login-brand" href="#customer" aria-label="Aura Skincare customer experience"><span class="brand-mark">a</span><span><strong>aura</strong><small>SKINCARE SUPPORT</small></span></a>
+            <p class="eyebrow">MANAGER ACCESS</p>
+            <h1>Sign in to your workspace</h1>
+            <p class="subheading">Customer calls remain available without signing in.</p>
+            <form id="managerLoginForm" class="manager-form">
+              <label class="field-label" for="managerUsername">Manager username</label>
+              <input id="managerUsername" name="username" autocomplete="username" required maxlength="64">
+              <label class="field-label" for="managerPassword">Password</label>
+              <input id="managerPassword" name="password" type="password" autocomplete="current-password" required maxlength="128">
+              <button class="button button-dark" type="submit">Sign in</button>
+              <p id="managerLoginStatus" class="form-status" role="status"></p>
+            </form>
+            <a class="text-link" href="#customer">← Back to customer experience</a>
+          </div>
+        </section>
+
+        <section id="settings" class="view">
+          <div class="page-title"><p class="eyebrow">MAKE HER YOURS</p><h1>Aria settings</h1><p class="subheading">Shape how Aria sounds and supports your customers.</p></div>
+          <div class="settings-layout">
+            <div class="settings-main">
+              <article class="settings-card"><div class="settings-card-head"><div class="settings-icon green">◉</div><div><h2>Language</h2><p>Choose how Aria speaks with your customers.</p></div></div><label class="field-label" for="language">Conversation language</label><select id="language"><option value="auto">Auto-detect (English, Hindi, Hinglish)</option><option value="en">English</option><option value="hi">Hindi</option><option value="hinglish">Hinglish</option></select><p class="field-help">Auto-detect lets Aria follow the customer's language.</p></article>
+              <article class="settings-card"><div class="settings-card-head"><div class="settings-icon peach">♫</div><div><h2>Voice & delivery</h2><p>Keep the conversation warm, natural, and easy to follow.</p></div></div><label class="field-label" for="voice">Voice character</label><select id="voice"><option value="warm">Warm & reassuring</option><option value="bright">Bright & friendly</option><option value="calm">Calm & gentle</option><option value="clear">Clear & professional</option></select><div class="setting-preview-row"><button type="button" class="button button-light settings-preview-button" data-preview-type="voice">Preview voice</button><span id="voicePreviewStatus" class="preview-status" aria-live="polite"></span></div><div class="range-label"><label class="field-label" for="speed">Speaking speed</label><output id="speedOutput" for="speed">1.0×</output></div><input id="speed" type="range" min="0.7" max="1.3" step="0.1" value="1"><div class="range-ends"><span>0.7× Slower</span><span>1.3× Faster</span></div><div class="setting-preview-row"><button type="button" class="button button-light settings-preview-button" data-preview-type="speed">Preview speed</button><span id="speedPreviewStatus" class="preview-status" aria-live="polite"></span></div><label class="field-label spaced-label" for="tone">How should her tone adapt?</label><select id="tone"><option value="empathetic">Respond with empathy to the customer's mood</option><option value="steady">Stay consistently calm and warm</option><option value="professional">Keep a professional, neutral tone</option></select><div class="setting-preview-row"><button type="button" class="button button-light settings-preview-button" data-preview-type="tone">Preview tone</button><span id="tonePreviewStatus" class="preview-status" aria-live="polite"></span></div><p class="field-help">Previews use your current selections and won't save changes.</p><audio id="settingsPreviewAudio" class="settings-preview-audio" controls hidden aria-label="Aria settings preview"></audio></article>
+              <article class="settings-card"><div class="settings-card-head"><div class="settings-icon lavender">☷</div><div><h2>Response style</h2><p>Choose how much detail Aria gives by default.</p></div></div><div class="choice-row"><label class="choice-card"><input type="radio" name="length" value="short" checked><span class="choice-title">Short & clear</span><span class="choice-desc">A concise answer, one thought at a time.</span></label><label class="choice-card"><input type="radio" name="length" value="detailed"><span class="choice-title">More detail</span><span class="choice-desc">A little more context and explanation.</span></label></div></article>
+              <article class="settings-card"><div class="settings-card-head"><div class="settings-icon gold">✎</div><div><h2>Custom instructions</h2><p>Add current offers or guidance for Aria to follow.</p></div></div><label class="field-label" for="instructions">Instructions for Aria <span class="optional">OPTIONAL</span></label><textarea id="instructions" rows="4" placeholder="For example: Mention the complimentary mini cleanser with orders over ₹2,000."></textarea><p class="field-help">Keep instructions aligned with Aura's approved support policies.</p></article>
+            </div>
+            <aside class="settings-side"><div class="side-card aria-preview-card"><p class="eyebrow">A LITTLE PREVIEW</p><div class="aria-orb large-orb"><span>✳</span></div><h3>Aria is ready to listen.</h3><p id="previewDescription">Warm, reassuring, and speaking at a natural pace.</p><div class="preview-language"><span class="status-dot"></span><span id="previewLanguage">Auto-detecting language</span></div></div><div class="side-card safety-card"><span class="safety-icon">♡</span><h3>Care comes first.</h3><p>Order details and cancellations should always require order ID and the last 4 digits of the customer's phone number.</p><span class="prototype-tag">MOCK ORDER DATA · TEST ONLY</span></div></aside>
+          </div>
+          <div class="save-bar"><div><strong id="saveStatus">Settings are saved on this browser.</strong><small>Speed and tone update from Aria's next response; other changes apply to the next call.</small></div><div class="save-actions"><button class="button button-light" id="resetSettings">Restore defaults</button><button class="button button-dark" id="saveSettings">Save settings</button></div></div>
+        </section>
+
+        <section id="customer" class="view customer-view active-view">
+          <div class="customer-page">
+            <div class="customer-brand"><span class="brand-mark">a</span><span><strong>aura</strong><small>SKINCARE</small></span></div>
+            <div class="customer-content">
+              <div class="customer-orb" aria-hidden="true"><span>✳</span></div>
+              <p class="eyebrow">AURA SKINCARE SUPPORT</p>
+              <h1>Here when<br>you need us.</h1>
+              <p class="customer-description">Have a question about your order or your skincare routine? Aria is ready to listen.</p>
+              <div id="voiceActivity" class="voice-activity" hidden>
+                <span class="voice-activity-pulse"></span>
+                <span id="voiceActivityLabel">Aria is listening</span>
+              </div>
+              <section id="customerHandoffCard" class="customer-handoff" aria-live="polite" hidden>
+                <strong id="customerHandoffStatus"></strong>
+                <p><span>Reason</span><span id="customerHandoffReason"></span></p>
+                <p><span>Summary</span><span id="customerHandoffSummary"></span></p>
+              </section>
+              <section id="ariaTranscriptPanel" class="aria-transcript" aria-label="Aria's live captions" aria-live="polite" aria-relevant="additions text" hidden>
+                <div class="transcript-heading"><span class="status-dot"></span><strong>Aria</strong><span>live captions</span></div>
+                <div id="ariaTranscript" class="transcript-lines"></div>
+              </section>
+              <button class="button button-dark customer-start" id="startCall">Start a call <span>↗</span></button>
+              <p class="call-note" id="callNote" role="status" aria-live="polite">A voice call will begin here once Aria is connected.</p>
+            </div>
+            <div class="customer-footer">A little care goes a long way. <span>♡</span><a href="#manager-login">Manager sign in</a></div>
+          </div>
+        </section>
+        <section id="support" class="view">
+          <div class="page-title"><p class="eyebrow">LIVEKIT SUPPORT</p><h1>Human support queue</h1><p class="subheading">Join a customer's call when Aria requests a person.</p></div>
+          <article class="panel-card support-queue-card">
+            <div class="panel-heading"><div><p class="eyebrow">CALL REQUESTS</p><h3>Waiting for a person</h3></div><button class="button button-light" id="refreshHandoffs" type="button">Refresh queue</button></div>
+            <p id="supportQueueStatus" class="queue-status" role="status">Loading support requests…</p>
+            <div id="supportQueue" class="support-queue"></div>
+          </article>
+          <article class="panel-card support-call-card" id="supportCallCard" hidden>
+            <div class="panel-heading"><div><p class="eyebrow">CONNECTED LIVEKIT CALL</p><h3>You're speaking with a customer</h3></div><button class="button button-light" id="leaveSupportCall" type="button">Leave call</button></div>
+            <p id="supportCallNote" class="queue-status">Your microphone is connected.</p>
+          </article>
+        </section>
+        <section id="managers" class="view">
+          <div class="page-title"><p class="eyebrow">WORKSPACE ACCESS</p><h1>Manager accounts</h1><p class="subheading">Create, update, and remove manager access for your team.</p></div>
+          <article class="panel-card manager-create-card">
+            <div class="panel-heading"><div><p class="eyebrow">ADD A TEAM MEMBER</p><h3>Create manager account</h3></div></div>
+            <form id="managerCreateForm" class="manager-create-form">
+              <label class="field-label" for="newManagerUsername">Username</label>
+              <input id="newManagerUsername" name="username" autocomplete="off" minlength="3" maxlength="64" pattern="[A-Za-z0-9._-]+" required>
+              <label class="field-label" for="newManagerPassword">Temporary password</label>
+              <input id="newManagerPassword" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+              <button class="button button-dark" type="submit">Add manager</button>
+            </form>
+            <p class="field-help">Usernames may contain letters, numbers, dots, underscores, and hyphens. Passwords must be at least 12 characters.</p>
+            <p id="managerCreateStatus" class="form-status" role="status"></p>
+          </article>
+          <div class="manager-list-heading"><h2>Current managers</h2><button class="button button-light" id="refreshManagers" type="button">Refresh</button></div>
+          <p id="managerListStatus" class="queue-status" role="status">Loading manager accounts…</p>
+          <div id="managerList" class="manager-list"></div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

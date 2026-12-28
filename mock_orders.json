@@ -1,0 +1,68 @@
+[
+  {
+    "order_id": "101",
+    "customer_name": "Priya Sharma",
+    "phone_last4": "4321",
+    "item": "Vitamin C Serum (30ml)",
+    "value_rupees": 699,
+    "payment_method": "Prepaid",
+    "status": "Out for Delivery",
+    "notes": "BlueDart BD-982103. Expected by 6 PM today.",
+    "delivered_days_ago": null
+  },
+  {
+    "order_id": "102",
+    "customer_name": "Rahul Verma",
+    "phone_last4": "8890",
+    "item": "Hydrating Sunscreen SPF 50",
+    "value_rupees": 499,
+    "payment_method": "Prepaid",
+    "status": "Delivered",
+    "notes": "Delhivery DL-441029. Delivered 14 days ago.",
+    "delivered_days_ago": 14
+  },
+  {
+    "order_id": "103",
+    "customer_name": "Ananya Patel",
+    "phone_last4": "1177",
+    "item": "Green Tea Face Wash + Toner",
+    "value_rupees": 850,
+    "payment_method": "Cash on Delivery",
+    "status": "Processing",
+    "notes": "Ordered 3 hours ago.",
+    "delivered_days_ago": null
+  },
+  {
+    "order_id": "104",
+    "customer_name": "Karan Mehta",
+    "phone_last4": "5602",
+    "item": "Night Repair Cream",
+    "value_rupees": 1250,
+    "payment_method": "Prepaid",
+    "status": "Delivered",
+    "notes": "BlueDart BD-982377. Delivered 3 days ago.",
+    "delivered_days_ago": 3
+  },
+  {
+    "order_id": "105",
+    "customer_name": "Sneha Iyer",
+    "phone_last4": "7345",
+    "item": "Skincare Gift Box",
+    "value_rupees": 2799,
+    "payment_method": "Prepaid",
+    "status": "Shipped",
+    "notes": "Delhivery DL-441506. Expected in 2 days.",
+    "delivered_days_ago": null
+  },
+  {
+    "order_id": "106",
+    "customer_name": "Imran Khan",
+    "phone_last4": "2468",
+    "item": "Rose Toner (glass bottle)",
+    "value_rupees": 450,
+    "payment_method": "Cash on Delivery",
+    "status": "Delivered",
+    "notes": "BlueDart BD-982410. Delivered yesterday.",
+    "delivered_days_ago": 1
+  }
+]

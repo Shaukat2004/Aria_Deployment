@@ -1,0 +1,45 @@
+{
+  "shipping": {
+    "free_shipping_minimum_rupees": 499,
+    "fee_below_minimum_rupees": 50,
+    "delivery_business_days": {
+      "minimum": 3,
+      "maximum": 5
+    }
+  },
+  "returns": {
+    "within_days_of_delivery": 7,
+    "unopened_only": true,
+    "unused_only": true,
+    "original_packaging_required": true
+  },
+  "damaged_or_defective": {
+    "report_within_hours_of_delivery": 48,
+    "photos_required": true,
+    "resolution": "replacement",
+    "human_handoff_required": true
+  },
+  "cancellation": {
+    "allowed_status": "Processing",
+    "not_allowed_statuses": [
+      "Shipped",
+      "Out for Delivery",
+      "Delivered"
+    ],
+    "at_the_door_refusal_allowed": true
+  },
+  "cash_on_delivery": {
+    "maximum_order_value_rupees": 2500,
+    "payment_at_door": [
+      "Cash",
+      "UPI"
+    ]
+  },
+  "discounts": {
+    "only_manager_added_instructions": true
+  },
+  "skin_and_health": {
+    "medical_advice_allowed": false,
+    "response": "Suggest speaking to a doctor."
+  }
+}

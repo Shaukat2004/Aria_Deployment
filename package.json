@@ -1,0 +1,17 @@
+{
+  "name": "aria-aura-skincare",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "livekit-client": "^2.15.6"
+  },
+  "devDependencies": {
+    "vite": "^6.4.1",
+    "rollup": "^4.53.3"
+  }
+}
