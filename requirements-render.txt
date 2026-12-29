@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+psycopg[binary]
+livekit
+livekit-api
+livekit-agents
+livekit-plugins-sarvam
+openai
